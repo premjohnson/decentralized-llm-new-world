@@ -73,3 +73,34 @@ export async function fetchCoordinatorHealth(): Promise<boolean> {
 
   return response.ok;
 }
+
+export interface CreateJobPayload {
+  name: string;
+  jobType: "training" | "inference" | "evaluation";
+  modelName: string;
+  datasetName?: string;
+  config: Record<string, unknown>;
+}
+
+export async function createJob(
+  payload: CreateJobPayload,
+): Promise<TrainingJob> {
+  const response = await fetch(`${API_BASE_URL}/jobs`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    const message =
+      errorBody?.error ??
+      `Failed to create job (HTTP ${response.status})`;
+
+    throw new Error(message);
+  }
+
+  return response.json() as Promise<TrainingJob>;
+}

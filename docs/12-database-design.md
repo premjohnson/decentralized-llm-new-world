@@ -127,4 +127,4 @@ erDiagram
 - **Lock-Free Queue Claiming**:
   - `claimNextPendingTask()` (`task.repository.ts`) and `claimPendingBlockchainOutboxEvents()` (`blockchain.outbox.repository.ts`) use `FOR UPDATE SKIP LOCKED` to avoid worker/processor contention.
 - **Job-Level Serialization**:
-  - `ensureAggregationTask()` (`task.service.ts`) and `reconcileJobStatus()` (`job.repository.ts`) lock the parent `jobs` row via `SELECT ... FROM jobs WHERE job_id = $1 FOR UPDATE` inside `completeTaskService()`'s single transaction.
+  - `ensureAggregationTask()` (`task.service.ts`) and `reconcileJobStatus()` (`job.repository.ts`) lock the parent `jobs` row via `SELECT ... FROM jobs WHERE job_id = $1 FOR UPDATE` inside `completeTaskService()`'s single transaction. 
